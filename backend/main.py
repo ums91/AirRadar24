@@ -17,8 +17,9 @@ RECEIVER_JSON = Path(os.getenv("AIRRADAR_RECEIVER_JSON", "/run/readsb/receiver.j
 RANGE_KM = float(os.getenv("AIRRADAR_RANGE_KM", "300"))
 STATION_LAT = float(os.getenv("AIRRADAR_STATION_LAT", "33.9871"))
 STATION_LON = float(os.getenv("AIRRADAR_STATION_LON", "74.7742"))
+MAX_DATA_AGE_SECONDS = 15
 
-app = FastAPI(title="AirRadar24 Local API", version="0.1.0")
+app = FastAPI(title="AirRadar24 Local API", version="0.1.1")
 
 
 def read_json(path: Path) -> dict[str, Any] | None:
@@ -39,16 +40,27 @@ def health() -> dict[str, str]:
 def get_aircraft() -> JSONResponse:
     data = read_json(AIRCRAFT_JSON)
     receiver = read_json(RECEIVER_JSON)
-    connected = bool(data and isinstance(data.get("aircraft"), list))
+    generated_at = data.get("now") if data else None
+    try:
+        data_age = max(0, time.time() - float(generated_at))
+    except (TypeError, ValueError):
+        data_age = None
+    connected = bool(
+        data
+        and isinstance(data.get("aircraft"), list)
+        and data_age is not None
+        and data_age <= MAX_DATA_AGE_SECONDS
+    )
     payload = {
         "receiver_connected": connected,
         "receiver": receiver or {},
-        "now": data.get("now") if data else None,
+        "now": generated_at,
         "messages": data.get("messages", 0) if data else 0,
         "aircraft": data.get("aircraft", []) if data else [],
         "range_km": RANGE_KM,
         "station": {"name": "Srinagar Airport reference", "lat": STATION_LAT, "lon": STATION_LON},
         "server_time": time.time(),
+        "data_age_seconds": data_age,
     }
     return JSONResponse(payload, headers={"Cache-Control": "no-store"})
 
