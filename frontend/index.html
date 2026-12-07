@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111d">
+<meta name="description" content="Local, receive-only ADS-B aircraft monitoring dashboard for the Srinagar region.">
+<title>AirRadar24 | Srinagar Radar</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="/static/styles.css">
+</head><body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">AR</span><span>AIRRADAR<span class="brand-light">24</span><small>SRINAGAR MONITORING STATION</small></span></a>
+<div class="top-status"><span id="status-dot" class="status-dot offline"></span><span id="connection-label">RECEIVER OFFLINE</span><span class="divider"></span><span id="clock">--:--:-- IST</span></div></header>
+<main class="shell">
+<section class="intro"><div><div class="eyebrow">LOCAL ADS-B SURVEILLANCE · RECEIVE ONLY</div><h1>Srinagar <span>Airspace</span></h1><p>Live aircraft decoded by your local RTL-SDR receiver. No simulated targets.</p></div><div class="source-pill"><span class="pulse"></span><span id="source-label">WAITING FOR LOCAL RECEIVER</span></div></section>
+<section class="stats-grid" aria-label="Live receiver statistics">
+<article class="stat-card"><span class="stat-label">AIRCRAFT IN AREA</span><strong id="stat-aircraft">—</strong><small>Currently visible</small></article>
+<article class="stat-card"><span class="stat-label">WITH POSITION</span><strong id="stat-position">—</strong><small>Position decoded</small></article>
+<article class="stat-card"><span class="stat-label">MESSAGES</span><strong id="stat-messages">—</strong><small>Since decoder start</small></article>
+<article class="stat-card"><span class="stat-label">DATA AGE</span><strong id="stat-age">—</strong><small>Last receiver update</small></article></section>
+<section class="workspace"><div class="map-panel panel"><div class="panel-heading"><div><span class="eyebrow">TACTICAL DISPLAY</span><h2>Live traffic map</h2></div><div class="map-tools"><button id="center-map" class="icon-button" title="Center on Srinagar">◎</button><span class="live-tag">● LIVE</span></div></div>
+<div id="map" role="application" aria-label="Aircraft map centered on Srinagar"></div><div class="map-legend"><span><i class="legend-plane"></i> Aircraft with position</span><span><i class="legend-airport"></i> Srinagar Airport reference</span><span class="legend-note">Map tiles require internet access</span></div></div>
+<aside class="side-panel panel"><div class="panel-heading"><div><span class="eyebrow">AIRCRAFT TRACKING</span><h2>Traffic list <span id="list-count" class="count">0</span></h2></div><button id="refresh-now" class="text-button">REFRESH ↻</button></div>
+<label class="search-wrap"><span>⌕</span><input id="aircraft-search" type="search" placeholder="Search callsign or ICAO…" autocomplete="off"></label>
+<div class="table-wrap"><table><thead><tr><th>CALLSIGN / ICAO</th><th>ALTITUDE</th><th>SPEED</th></tr></thead><tbody id="aircraft-rows"><tr><td colspan="3" class="empty">Waiting for receiver data…</td></tr></tbody></table></div>
+<div class="detail-box" id="aircraft-detail"><div class="detail-empty">Select an aircraft to inspect its decoded details.</div></div></aside></section>
+<section class="bottom-grid"><article class="panel info-panel"><span class="eyebrow">RECEIVER CONFIGURATION</span><h3>Local station</h3><dl><div><dt>Receiver</dt><dd>RTL-SDR USB</dd></div><div><dt>Signal</dt><dd>1090 MHz ADS-B / Mode S</dd></div><div><dt>Decoder</dt><dd>readsb-compatible JSON</dd></div><div><dt>Coverage filter</dt><dd>300 km from Srinagar reference</dd></div><div><dt>Backend</dt><dd id="backend-state">Checking…</dd></div></dl></article>
+<article class="panel info-panel"><span class="eyebrow">DATA & COMPLIANCE</span><h3>Operational boundaries</h3><ul class="compliance-list"><li>Receive-only ADS-B data; no transmission.</li><li>No ATC voice, cockpit audio or restricted communications.</li><li>Aircraft data stays on this computer by default.</li><li>Not for navigation, separation or operational decisions.</li></ul><p class="legal-note">Use the RTL-SDR only after confirming applicable Indian radio-equipment possession and reception requirements with the competent DoT/WPC authority.</p></article></section>
+<footer>AIRRADAR24 <span>·</span> LOCAL RECEIVER DASHBOARD <span>·</span> NOT AN AVIATION SAFETY SYSTEM</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="/static/app.js"></script>
+</body></html>
